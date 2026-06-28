@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Artefatos gerados pela IA (podem ser regenerados com run_demo.py)
+ai/outputs/*.pkl
+ai/outputs/*.png
+ai/outputs/*.csv
+ai/outputs/*.json
+
+# Firmware / build (gerado pelo PlatformIO — nao versionar)
+.pio/
+node_modules/
+
+# Pacotes compactados
+*.zip
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

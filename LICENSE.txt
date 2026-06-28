@@ -1,0 +1,36 @@
+VULCAN ZERO™ — LICENÇA PROPRIETÁRIA E AVISO DE CONFIDENCIALIDADE
+=================================================================
+
+Copyright (c) 2026 Kildery Melo Gois / PlanetaNet Telecom Telecomunicações Ltda.
+Fortaleza, Ceará, Brasil. Todos os direitos reservados.
+
+PROPRIEDADE INTELECTUAL
+-----------------------
+Este repositório contém matéria protegida por propriedade intelectual,
+incluindo, sem limitação:
+  - Patente de Invenção depositada no INPI (em processamento);
+  - Certificado de Adição (Ecossistema Vulcan) protocolado no INPI;
+  - Marca VULCAN ZERO™ (registro em andamento);
+  - Software VZ-IA-01 / VZ-NeuroThermal (registro em andamento).
+
+CONFIDENCIALIDADE
+-----------------
+O conteúdo deste repositório é CONFIDENCIAL e destina-se exclusivamente à
+avaliação técnica por partes autorizadas (ex.: Centro de Tecnologia da UFC,
+FINEP, FIEC e parceiros sob acordo). É vedada a reprodução, distribuição,
+engenharia reversa ou uso comercial sem autorização expressa e por escrito
+do titular.
+
+USO ACADÊMICO E DE PESQUISA
+---------------------------
+O uso para fins de cooperação técnico-científica (bancada, simulação,
+publicação conjunta) é permitido apenas no âmbito de acordo de cooperação
+formal firmado com o titular, preservados os direitos de PI.
+
+ISENÇÃO
+-------
+O software é fornecido "no estado em que se encontra", como protótipo de
+pesquisa (TRL 4). As métricas apresentadas são metas a serem comprovadas
+experimentalmente em bancada, não constituindo garantia de desempenho.
+
+Contato: PlanetaNet Telecom — Fortaleza/CE

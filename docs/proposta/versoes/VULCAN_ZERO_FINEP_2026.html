@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VULCAN ZERO™ — Proposta FINEP 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --white: #f5f2ed;
+  --orange: #E8500A;
+  --orange-light: #ff6b1a;
+  --gray-dark: #1a1a1a;
+  --gray-mid: #2e2e2e;
+  --gray-text: #888;
+  --gray-muted: #555;
+  --border: rgba(255,255,255,0.08);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 60px;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--orange);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray-text);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--orange);
+  border: 1px solid var(--orange);
+  padding: 4px 10px;
+  letter-spacing: 1px;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(232,80,10,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 40% at 20% 80%, rgba(232,80,10,0.06) 0%, transparent 60%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 80% 50%, black 0%, transparent 70%);
+}
+
+.hero-overline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-overline::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--orange);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 11vw, 140px);
+  line-height: 0.92;
+  letter-spacing: 2px;
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.hero-title .accent { color: var(--orange); }
+
+.hero-sub {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(245,242,237,0.6);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 56px;
+  position: relative;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 48px;
+  position: relative;
+}
+
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-meta-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-muted);
+}
+
+.hero-meta-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.hero-number {
+  position: absolute;
+  right: 48px;
+  bottom: 80px;
+  font-family: var(--font-display);
+  font-size: 200px;
+  line-height: 1;
+  color: rgba(232,80,10,0.06);
+  letter-spacing: -10px;
+  pointer-events: none;
+}
+
+/* ── SECTION BASE ── */
+section {
+  padding: 100px 48px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-number::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--orange);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  margin-bottom: 60px;
+}
+
+/* ── GRID LAYOUT ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+/* ── PROBLEMA ── */
+#problema {
+  background: var(--gray-dark);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 60px;
+}
+
+.stat-card {
+  background: var(--black);
+  padding: 32px 28px;
+  border-top: 2px solid var(--orange);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: rgba(245,242,237,0.5);
+  line-height: 1.4;
+}
+
+.problem-text {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(245,242,237,0.75);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 40px;
+}
+
+.comparison-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-muted);
+  padding: 12px 20px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.comparison-table td {
+  padding: 16px 20px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.tag-bad {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  background: rgba(220,40,40,0.15);
+  color: #ff6060;
+  letter-spacing: 1px;
+}
+
+.tag-good {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  background: rgba(232,80,10,0.15);
+  color: var(--orange-light);
+  letter-spacing: 1px;
+}
+
+/* ── SOLUÇÃO ── */
+#solucao .section-title { color: var(--white); }
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.pillar-card {
+  background: var(--gray-dark);
+  padding: 44px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background .25s;
+}
+.pillar-card:hover { background: var(--gray-mid); }
+
+.pillar-card::before {
+  content: attr(data-num);
+  position: absolute;
+  top: -10px;
+  right: 28px;
+  font-family: var(--font-display);
+  font-size: 110px;
+  color: rgba(232,80,10,0.07);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.pillar-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.pillar-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+
+.pillar-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.pillar-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(245,242,237,0.6);
+  line-height: 1.7;
+}
+
+.pillar-features {
+  margin-top: 20px;
+  list-style: none;
+}
+
+.pillar-features li {
+  font-size: 13px;
+  color: rgba(245,242,237,0.5);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pillar-features li::before {
+  content: '→';
+  color: var(--orange);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── PRODUTOS ── */
+#produtos {
+  background: var(--gray-dark);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.product-card {
+  background: var(--black);
+  padding: 36px 32px;
+  cursor: default;
+  transition: background .2s;
+  position: relative;
+}
+.product-card:hover { background: #111; }
+
+.product-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: rgba(232,80,10,0.2);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.product-segment {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+.product-desc {
+  font-size: 13px;
+  color: rgba(245,242,237,0.5);
+  line-height: 1.6;
+}
+
+/* ── CRONOGRAMA ── */
+#cronograma {
+  background: var(--black);
+}
+
+.timeline {
+  position: relative;
+  margin-top: 20px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 80px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 40px;
+  margin-bottom: 2px;
+}
+
+.timeline-date {
+  padding: 32px 0 32px;
+  text-align: right;
+}
+
+.timeline-month {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--orange);
+  line-height: 1;
+  display: block;
+}
+
+.timeline-range {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gray-muted);
+  letter-spacing: 1px;
+}
+
+.timeline-content {
+  background: var(--gray-dark);
+  padding: 32px 36px;
+  position: relative;
+}
+
+.timeline-content::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 40px;
+  width: 15px;
+  height: 15px;
+  background: var(--orange);
+  border: 3px solid var(--black);
+}
+
+.timeline-phase {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.timeline-tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-tasks li {
+  font-size: 13px;
+  color: rgba(245,242,237,0.55);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.timeline-tasks li::before {
+  content: '◆';
+  color: var(--orange);
+  font-size: 8px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.timeline-deliverable {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: rgba(232,80,10,0.08);
+  border-left: 2px solid var(--orange);
+  font-size: 12px;
+  color: rgba(245,242,237,0.5);
+  font-family: var(--font-mono);
+}
+
+/* ── PATENTE ── */
+#patente {
+  background: var(--gray-dark);
+}
+
+.ip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.ip-status-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ip-status-table td {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  vertical-align: top;
+}
+
+.ip-status-table td:first-child {
+  color: var(--gray-text);
+  width: 40%;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding-right: 16px;
+}
+
+.ip-status-table td:last-child { color: var(--white); }
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.ip-scope {
+  counter-reset: scope;
+}
+
+.ip-scope-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.ip-scope-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: rgba(232,80,10,0.25);
+  line-height: 1;
+}
+
+.ip-scope-text {
+  font-size: 14px;
+  color: rgba(245,242,237,0.65);
+  line-height: 1.6;
+  padding-top: 8px;
+}
+
+/* ── PARCERIAS ── */
+#parcerias {
+  background: var(--black);
+}
+
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.partner-card {
+  background: var(--gray-dark);
+  padding: 40px 36px;
+}
+
+.partner-name {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.partner-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 20px;
+}
+
+.partner-scope {
+  font-size: 13px;
+  color: rgba(245,242,237,0.5);
+  line-height: 1.7;
+}
+
+.partner-status {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+/* ── ORÇAMENTO ── */
+#orcamento {
+  background: var(--gray-dark);
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.budget-list {
+  list-style: none;
+  counter-reset: budget;
+}
+
+.budget-item {
+  counter-increment: budget;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.budget-item::before {
+  content: counter(budget, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--orange);
+}
+
+.budget-name {
+  font-size: 14px;
+  color: rgba(245,242,237,0.75);
+  line-height: 1.4;
+}
+
+.budget-priority {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+}
+
+.priority-critical {
+  background: rgba(232,80,10,0.15);
+  color: var(--orange-light);
+  border: 1px solid rgba(232,80,10,0.3);
+}
+
+.priority-high {
+  background: rgba(255,255,255,0.06);
+  color: rgba(245,242,237,0.4);
+  border: 1px solid var(--border);
+}
+
+.budget-callout {
+  background: var(--black);
+  padding: 40px;
+  border-top: 2px solid var(--orange);
+}
+
+.budget-callout-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  color: var(--orange);
+}
+
+.budget-callout-text {
+  font-size: 14px;
+  color: rgba(245,242,237,0.55);
+  line-height: 1.8;
+}
+
+/* ── IMPACTO ── */
+#impacto {
+  background: var(--black);
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.impact-card {
+  padding: 48px 40px;
+  background: var(--gray-dark);
+}
+
+.impact-icon {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.impact-type {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+
+.impact-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.impact-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.impact-points li {
+  font-size: 13px;
+  color: rgba(245,242,237,0.55);
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.impact-points li::before {
+  content: '—';
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+/* ── PRÓXIMOS PASSOS ── */
+#proximos {
+  background: var(--gray-dark);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.step-card {
+  background: var(--black);
+  padding: 44px 36px;
+}
+
+.step-horizon {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+
+.step-list {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-list li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  font-size: 13px;
+  color: rgba(245,242,237,0.55);
+  line-height: 1.5;
+}
+
+.step-list li::before {
+  content: counter(step);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--orange);
+  padding-top: 1px;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 60px 48px;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: var(--orange);
+}
+
+.footer-tagline {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--gray-muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.footer-meta {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gray-muted);
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+/* ── ANIMATIONS ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gray-muted); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VULCAN ZERO™</div>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#solucao">Solução</a></li>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#cronograma">Cronograma</a></li>
+    <li><a href="#patente">Patente</a></li>
+    <li><a href="#proximos">Próximos Passos</a></li>
+  </ul>
+  <div class="nav-badge">FINEP 2026</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-number">VZ</div>
+
+  <div class="hero-overline fade-in">Proposta Técnica — FINEP 2026</div>
+  <h1 class="hero-title fade-in stagger-1">
+    VULCAN<br><span class="accent">ZERO</span>™
+  </h1>
+  <p class="hero-sub fade-in stagger-2">
+    O primeiro ecossistema do mundo de segurança criogênica preditiva para baterias de lítio. IA de borda que age antes da primeira chama.
+  </p>
+  <div class="hero-meta fade-in stagger-3">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Titular</span>
+      <span class="hero-meta-value">Kildery Melo Gois</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Empresa</span>
+      <span class="hero-meta-value">PlanetaNet Telecom</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Sede</span>
+      <span class="hero-meta-value">Fortaleza, Ceará</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Patente</span>
+      <span class="hero-meta-value">Depositada — INPI</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Parceria</span>
+      <span class="hero-meta-value">UFC / FIEC</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="section-number fade-in">01 — O Problema Global</div>
+  <h2 class="section-title fade-in">O MUNDO<br>PEGANDO FOGO</h2>
+
+  <div class="stat-grid fade-in">
+    <div class="stat-card">
+      <div class="stat-number">1200°C</div>
+      <div class="stat-label">Temperatura em thermal runaway de baterias de lítio</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">40%</div>
+      <div class="stat-label">Crescimento anual de frotas de veículos elétricos no mundo</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Soluções preditivas autônomas existentes no mercado global</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Dos sistemas atuais são reativos — agem depois do dano</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <p class="problem-text">
+        O mundo está em transição acelerada para energia elétrica e processamento de dados em larga escala. Isso criou um perigo crítico que os métodos convencionais <strong>não conseguem resolver</strong>.
+      </p>
+      <p class="problem-text">
+        Baterias de lítio em colapso atingem 1.200°C, liberam gases tóxicos e são impossíveis de apagar com água. Uma célula comprometida pode contaminar centenas em cascata — em veículos, aviões, navios e Data Centers.
+      </p>
+      <p class="problem-text">
+        O mercado inteiro está preso na era do <em>extintor analógico</em>: reage quando o fogo já destruiu tudo.
+      </p>
+    </div>
+    <div>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Sistema Atual</th>
+            <th>Limitação Crítica</th>
+            <th>Tipo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Extintor manual</td>
+            <td>Requer ação humana quando o fogo já é visível</td>
+            <td><span class="tag-bad">REATIVO</span></td>
+          </tr>
+          <tr>
+            <td>Sprinkler de água</td>
+            <td>Ineficaz e amplifica incêndio de lítio</td>
+            <td><span class="tag-bad">REATIVO</span></td>
+          </tr>
+          <tr>
+            <td>CO₂ total flood</td>
+            <td>Inunda tudo, danifica equipamentos saudáveis</td>
+            <td><span class="tag-bad">REATIVO</span></td>
+          </tr>
+          <tr>
+            <td>Pó químico</td>
+            <td>Resíduo corrosivo destrói eletrônicos</td>
+            <td><span class="tag-bad">REATIVO</span></td>
+          </tr>
+          <tr>
+            <td>Sensor de fumaça</td>
+            <td>Detecta quando já é tarde demais</td>
+            <td><span class="tag-bad">REATIVO</span></td>
+          </tr>
+          <tr>
+            <td><strong>Vulcan Zero™</strong></td>
+            <td>Age antes da ignição. Autônomo. Cirúrgico.</td>
+            <td><span class="tag-good">PREDITIVO</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section id="solucao">
+  <div class="section-number fade-in">02 — A Solução</div>
+  <h2 class="section-title fade-in">ECOSSISTEMA<br>VULCAN ZERO</h2>
+
+  <div class="pillar-grid fade-in">
+    <div class="pillar-card" data-num="1">
+      <div class="pillar-icon">🧠</div>
+      <div class="pillar-label">Pilar 01 — O Cérebro</div>
+      <div class="pillar-title">IA DE BORDA<br>PREDITIVA</div>
+      <p class="pillar-desc">Sensores de fibra óptica "capilar" integrados ao pack analisam assinaturas térmicas e químicas em milissegundos. Opera 100% offline — sem internet, sem nuvem, imune a ataques cibernéticos.</p>
+      <ul class="pillar-features">
+        <li>Detecção de pré-falha antes da fumaça visível</li>
+        <li>Varredura em microssegundos via ESP32</li>
+        <li>Monitoramento: temperatura, voltagem, SOH, VOCs</li>
+        <li>Antecipa thermal runaway antes da ignição física</li>
+      </ul>
+    </div>
+
+    <div class="pillar-card" data-num="2">
+      <div class="pillar-icon">💉</div>
+      <div class="pillar-label">Pilar 02 — O Corpo</div>
+      <div class="pillar-title">SUPRESSÃO<br>CRIOGÊNICA HÍBRIDA</div>
+      <p class="pillar-desc">Injeção direta de Nitrogênio Líquido (LN₂) a -196°C via micro-tubos capilares. Estrutura radial ataca apenas a célula afetada — zero dano colateral, zero resíduo úmido.</p>
+      <ul class="pillar-features">
+        <li>Ação cirúrgica: apenas na célula comprometida</li>
+        <li>Agentes híbridos: LN₂ Criogênico + Nevoeiro de CO₂</li>
+        <li>Elimina calor e oxigênio simultaneamente</li>
+        <li>Nenhum componente saudável é afetado</li>
+      </ul>
+    </div>
+
+    <div class="pillar-card" data-num="3">
+      <div class="pillar-icon">🛡️</div>
+      <div class="pillar-label">Pilar 03 — A Armadura</div>
+      <div class="pillar-title">CONTENÇÃO<br>ESTRUTURAL</div>
+      <p class="pillar-desc">Envoltório físico indestrutível. Blindagem balística de Titânio Grau 5 + Kevlar. Isolamento por Aerogel de Sílica. Vedação hermética com juntas de grafite expandido.</p>
+      <ul class="pillar-features">
+        <li>Suporta mais de 1.200°C internamente</li>
+        <li>Absorve fragmentos em alta velocidade</li>
+        <li>Gases tóxicos 100% confinados</li>
+        <li>Face externa permanece em temperatura segura</li>
+      </ul>
+    </div>
+
+    <div class="pillar-card" data-num="4">
+      <div class="pillar-icon">📡</div>
+      <div class="pillar-label">Pilar 04 — Sistema Nervoso</div>
+      <div class="pillar-title">TELEMETRIA SEM FIO<br>E AUTOCURA</div>
+      <p class="pillar-desc">Rede matricial de Smart Tags em cada célula. Hot-Disconnection autônoma. Compensação dinâmica de barramento. O sistema hospedeiro continua operando mesmo após perda de células.</p>
+      <ul class="pillar-features">
+        <li>Smart Tags individuais: BLE Industrial / UWB / WAIC</li>
+        <li>Hot-Disconnection: célula isolada sem parar o sistema</li>
+        <li>Compensação: carga redistribuída entre células saudáveis</li>
+        <li>Plug & Play: reintegração de nova célula em milissegundos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos">
+  <div class="section-number fade-in">03 — Portfólio de Produtos</div>
+  <h2 class="section-title fade-in">7 LINHAS.<br>7 MERCADOS BILIONÁRIOS.</h2>
+
+  <div class="products-grid fade-in">
+    <div class="product-card">
+      <div class="product-num">01</div>
+      <div class="product-name">VULCAN CORE</div>
+      <div class="product-segment">Automotivo</div>
+      <p class="product-desc">Supressão autônoma para motores a combustão e packs de tração elétrica. Integração com ECU/VCU via CAN. Abertura automática de portas, alerta e geolocalização de emergência. Decisão 100% local e offline.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-num">02</div>
+      <div class="product-name">VULCAN DATA HUB</div>
+      <div class="product-segment">Infraestrutura Digital / Data Centers</div>
+      <p class="product-desc">Proteção setorizada para racks de servidores de IA e contêineres BESS. Isola apenas o rack afetado — o Data Center inteiro continua operando. Integração com DCIM e NOC em tempo real.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-num">03</div>
+      <div class="product-name">VULCAN CARGO HUB</div>
+      <div class="product-segment">Logística de Larga Escala</div>
+      <p class="product-desc">Contêineres marítimos e carretas cegonha com hibernação criogênica e telemetria ativa. Risco zero de thermal runaway durante o transporte. Conformidade IATA/IMO para carga de lítio.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-num">04</div>
+      <div class="product-name">VULCAN AERO CARGO</div>
+      <div class="product-segment">Carga Aérea</div>
+      <p class="product-desc">Contêineres de porão com teste elétrico ativo em voo. Válvula de alívio com filtro de carvão ativado: microdosagem de gás expandido sem alterar pressurização. Conformidade ANAC/FAA.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-num">05</div>
+      <div class="product-name">VULCAN CABIN HUB</div>
+      <div class="product-segment">Aviação Comercial — Cabine</div>
+      <p class="product-desc">Pontos fixos de descarte e maletas portáteis para comissários. Isolamento de celulares e power banks em pane na cabine. Blindagem eletromagnética integrada: compatível com aviônicos.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-num">06</div>
+      <div class="product-name">VULCAN SEATSAFE</div>
+      <div class="product-segment">Luxo e Prevenção Coletiva</div>
+      <p class="product-desc">Cofres criogênicos individuais em poltronas de 1ª classe e consoles de veículos premium. Espelhamento total do celular nas telas nativas. Sistema dessecante de sílica gel: 0% umidade após disparo.</p>
+    </div>
+
+    <div class="product-card" style="grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center;">
+      <div class="product-num" style="font-size: 80px;">07</div>
+      <div>
+        <div class="product-name">VULCAN POPULAR & RETROFIT</div>
+        <div class="product-segment">Segurança Pública em Massa</div>
+        <p class="product-desc">Kit universal de baixo custo para frotas populares existentes. Instalação Plug & Play: troca de refil em menos de 30 segundos, sem ferramentas. <strong style="color: var(--orange);">Modelo de recorrência: mercado bilionário de refis oficiais Vulcan.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section id="cronograma">
+  <div class="section-number fade-in">04 — Plano de Execução</div>
+  <h2 class="section-title fade-in">12 MESES.<br>5 FASES CRÍTICAS.</h2>
+
+  <div class="timeline fade-in">
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="timeline-month">01</span>
+        <span class="timeline-range">Mês 01</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Fase 1 — Base Legal</div>
+        <div class="timeline-title">HOMOLOGAÇÃO E PARAMETRIZAÇÃO</div>
+        <ul class="timeline-tasks">
+          <li>Homologação do Certificado de Adição junto ao INPI</li>
+          <li>Formalização do acordo de cooperação técnica com UFC e FIEC</li>
+          <li>Definição de escopo e parametrização de componentes em bancada</li>
+          <li>Contratação da equipe técnica inicial</li>
+        </ul>
+        <div class="timeline-deliverable">ENTREGÁVEL — Contrato INPI · Acordo UFC/FIEC · Equipe formada</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="timeline-month">03</span>
+        <span class="timeline-range">Meses 02–03</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Fase 2 — Simulação</div>
+        <div class="timeline-title">MODELAGEM E DESIGN VIRTUAL</div>
+        <ul class="timeline-tasks">
+          <li>Modelagem matemática de fluxo de fluidos criogênicos (LN₂)</li>
+          <li>Renderização estrutural 3D das 4 famílias de produtos</li>
+          <li>Simulação em realidade mista (Meta Quest 3)</li>
+          <li>Validação computacional de parâmetros de pressão e temperatura</li>
+        </ul>
+        <div class="timeline-deliverable">ENTREGÁVEL — Modelo 3D validado · Relatório de simulação criogênica</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="timeline-month">06</span>
+        <span class="timeline-range">Meses 04–06</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Fase 3 — Bancada Crítica</div>
+        <div class="timeline-title">TESTES LABORATORIAIS</div>
+        <ul class="timeline-tasks">
+          <li>Validação do congelamento e descongelamento seco de células individuais</li>
+          <li>Validação da telemetria matricial sem fio via ESP32</li>
+          <li>Prototipagem de maquete setorizada em acrílico com micro-válvulas solenoides</li>
+          <li>Testes de vedação hermética e pressão do sistema de contenção</li>
+        </ul>
+        <div class="timeline-deliverable">ENTREGÁVEL — Relatório técnico de bancada · Maquete funcional validada</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="timeline-month">09</span>
+        <span class="timeline-range">Meses 07–09</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Fase 4 — Software e IA</div>
+        <div class="timeline-title">FIRMWARE E INTELIGÊNCIA DE BORDA</div>
+        <ul class="timeline-tasks">
+          <li>Compilação do firmware de IA de Borda (VZ-IA-01)</li>
+          <li>Algoritmos de compensação elétrica por barramento unificado (Vulcan Symbiosis)</li>
+          <li>APIs de conectividade: painéis de veículos e aplicativos móveis</li>
+          <li>Testes de integração IA + hardware</li>
+        </ul>
+        <div class="timeline-deliverable">ENTREGÁVEL — Firmware compilado · APIs documentadas · Relatório de integração</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">
+        <span class="timeline-month">12</span>
+        <span class="timeline-range">Meses 10–12</span>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-phase">Fase 5 — Protótipo Real</div>
+        <div class="timeline-title">ENSAIOS DESTRUTIVOS EM ESCALA REAL</div>
+        <ul class="timeline-tasks">
+          <li>Construção do contêiner protótipo em tamanho real com Manifold criogênico</li>
+          <li>Ensaios destrutivos: queima provocada de lítio para validação da contenção balística</li>
+          <li>Validação do abafamento cirúrgico por nitrogênio em condições reais</li>
+          <li>Coleta de dados científicos para publicação e certificações voluntárias</li>
+        </ul>
+        <div class="timeline-deliverable">ENTREGÁVEL — Protótipo em escala real · Relatório de ensaios destrutivos · Dados para publicação</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATENTE -->
+<section id="patente">
+  <div class="section-number fade-in">05 — Propriedade Intelectual</div>
+  <h2 class="section-title fade-in">PROTEGIDO.<br>REGISTRADO. NOSSO.</h2>
+
+  <div class="ip-grid fade-in">
+    <div>
+      <table class="ip-status-table">
+        <tr>
+          <td>Patente de Invenção</td>
+          <td><span class="status-dot"><span class="dot"></span> Depositada — INPI (protocolo em andamento)</span></td>
+        </tr>
+        <tr>
+          <td>Cert. de Adição</td>
+          <td><span class="status-dot"><span class="dot"></span> Protocolado — Ecossistema Vulcan completo</span></td>
+        </tr>
+        <tr>
+          <td>Marca</td>
+          <td>VULCAN ZERO™ — registro em andamento</td>
+        </tr>
+        <tr>
+          <td>Software</td>
+          <td>VZ-IA-01 — registro em andamento</td>
+        </tr>
+        <tr>
+          <td>Titular</td>
+          <td>Kildery Melo Gois</td>
+        </tr>
+        <tr>
+          <td>Empresa</td>
+          <td>PlanetaNet Telecom</td>
+        </tr>
+        <tr>
+          <td>PCT Internacional</td>
+          <td>Próximo passo — proteção global</td>
+        </tr>
+      </table>
+    </div>
+
+    <div>
+      <div class="ip-scope">
+        <div class="ip-scope-item">
+          <div class="ip-scope-num">01</div>
+          <div class="ip-scope-text">Método de supressão criogênica autônoma por injeção de LN₂ em célula específica via estrutura radial capilar</div>
+        </div>
+        <div class="ip-scope-item">
+          <div class="ip-scope-num">02</div>
+          <div class="ip-scope-text">Sistema de detecção de pré-falha por IA de Borda — análise preditiva de assinaturas térmicas e químicas em milissegundos</div>
+        </div>
+        <div class="ip-scope-item">
+          <div class="ip-scope-num">03</div>
+          <div class="ip-scope-text">Arquitetura de telemetria matricial sem fio — rede de Smart Tags com varredura em microssegundos (Wireless Matrix)</div>
+        </div>
+        <div class="ip-scope-item">
+          <div class="ip-scope-num">04</div>
+          <div class="ip-scope-text">Processo de hibernação criogênica para transporte seguro de baterias com 0% de condensação (Cryo-Stasis)</div>
+        </div>
+        <div class="ip-scope-item">
+          <div class="ip-scope-num">05</div>
+          <div class="ip-scope-text">Topologia elétrica de autocura — Hot-Disconnection e compensação dinâmica de barramento (Symbiosis)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCERIAS -->
+<section id="parcerias">
+  <div class="section-number fade-in">06 — Parcerias Estratégicas</div>
+  <h2 class="section-title fade-in">ALIADOS<br>PARA VALIDAR.</h2>
+
+  <div class="partner-grid fade-in">
+    <div class="partner-card">
+      <div class="partner-name">UFC</div>
+      <div class="partner-role">Parceiro Científico</div>
+      <p class="partner-scope">Centro de Tecnologia da Universidade Federal do Ceará. Responsável pela validação científica de bancada, modelagem computacional, testes criogênicos e publicação técnica dos resultados.</p>
+      <div class="partner-status"><span class="dot"></span> Em negociação</div>
+    </div>
+
+    <div class="partner-card">
+      <div class="partner-name">FIEC</div>
+      <div class="partner-role">Parceiro Institucional</div>
+      <p class="partner-scope">Federação das Indústrias do Estado do Ceará. Suporte institucional, conexão com a cadeia industrial regional e facilitação do acesso ao ecossistema de inovação industrial do Ceará.</p>
+      <div class="partner-status"><span class="dot"></span> Em negociação</div>
+    </div>
+
+    <div class="partner-card">
+      <div class="partner-name">FINEP</div>
+      <div class="partner-role">Financiador Principal</div>
+      <p class="partner-scope">Financiadora de Estudos e Projetos. Recurso solicitado para viabilizar as 5 fases do P&D: bancada criogênica, firmware de IA, prototipagem em escala real e ensaios destrutivos.</p>
+      <div class="partner-status"><span class="dot"></span> Reunião agendada</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2px;">
+    <div class="partner-card" style="background: var(--gray-dark);">
+      <div style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-muted); margin-bottom: 20px;">Parceiros Estratégicos Futuros</div>
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;">
+        <div style="padding: 20px 16px; background: var(--black); text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 18px; letter-spacing: 1px; margin-bottom: 4px;">WHITE MARTINS</div>
+          <div style="font-size: 11px; color: var(--gray-muted);">Fornecimento de LN₂</div>
+        </div>
+        <div style="padding: 20px 16px; background: var(--black); text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 18px; letter-spacing: 1px; margin-bottom: 4px;">ANAC</div>
+          <div style="font-size: 11px; color: var(--gray-muted);">Certificação aeronáutica</div>
+        </div>
+        <div style="padding: 20px 16px; background: var(--black); text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 18px; letter-spacing: 1px; margin-bottom: 4px;">EMBRAER</div>
+          <div style="font-size: 11px; color: var(--gray-muted);">Co-desenvolvimento</div>
+        </div>
+        <div style="padding: 20px 16px; background: var(--black); text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 18px; letter-spacing: 1px; margin-bottom: 4px;">LOCALIZA</div>
+          <div style="font-size: 11px; color: var(--gray-muted);">Frotas em massa</div>
+        </div>
+        <div style="padding: 20px 16px; background: var(--black); text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 18px; letter-spacing: 1px; margin-bottom: 4px;">SEGURADORAS</div>
+          <div style="font-size: 11px; color: var(--gray-muted);">Redução de sinistros</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section id="orcamento">
+  <div class="section-number fade-in">07 — Orçamento</div>
+  <h2 class="section-title fade-in">ONDE CADA<br>REAL VAI.</h2>
+
+  <div class="budget-grid fade-in">
+    <ul class="budget-list">
+      <li class="budget-item">
+        <span class="budget-name">Infraestrutura de laboratório e bancada criogênica</span>
+        <span class="budget-priority priority-critical">CRÍTICO</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Componentes eletrônicos: ESP32, sensores, MOSFETs, relés de estado sólido</span>
+        <span class="budget-priority priority-critical">CRÍTICO</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Insumos criogênicos: LN₂, CO₂, válvulas solenoides para testes</span>
+        <span class="budget-priority priority-critical">CRÍTICO</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Materiais de contenção: Titânio Grau 5, Kevlar, Aerogel de Sílica</span>
+        <span class="budget-priority priority-high">ALTA</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Desenvolvimento de firmware de IA de Borda (VZ-IA-01)</span>
+        <span class="budget-priority priority-critical">CRÍTICO</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Horas-técnica: engenheiros, pesquisadores e bolsistas UFC</span>
+        <span class="budget-priority priority-critical">CRÍTICO</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Registro e manutenção de PI: INPI + depósito PCT internacional</span>
+        <span class="budget-priority priority-high">ALTA</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Prototipagem em escala real: contêiner blindado + Manifold criogênico</span>
+        <span class="budget-priority priority-critical">CRÍTICO</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Ensaios destrutivos e certificações voluntárias de mercado</span>
+        <span class="budget-priority priority-high">ALTA</span>
+      </li>
+      <li class="budget-item">
+        <span class="budget-name">Gestão de projeto e comunicação institucional</span>
+        <span class="budget-priority priority-high">MÉDIA</span>
+      </li>
+    </ul>
+
+    <div>
+      <div class="budget-callout">
+        <div class="budget-callout-title">POR QUE ESSE INVESTIMENTO SE PAGA</div>
+        <p class="budget-callout-text">
+          O Nitrogênio Líquido é um dos agentes industriais mais baratos e abundantes do planeta. O custo por disparo do Vulcan Zero é insignificante comparado ao valor dos ativos protegidos — um rack de servidores, um pack de VE ou uma aeronave vale milhões.
+          <br><br>
+          O modelo de recorrência dos refis oficiais Vulcan cria uma receita previsível e escalável após a validação do protótipo.
+          <br><br>
+          A propriedade intelectual depositada no INPI garante exclusividade de mercado durante todo o período de P&D e lançamento comercial.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto">
+  <div class="section-number fade-in">08 — Impacto Esperado</div>
+  <h2 class="section-title fade-in">O QUE MUDAMOS<br>NO MUNDO.</h2>
+
+  <div class="impact-grid fade-in">
+    <div class="impact-card">
+      <div class="impact-icon">⚙️</div>
+      <div class="impact-type">Impacto Tecnológico</div>
+      <div class="impact-title">PIONEIRISMO<br>MUNDIAL</div>
+      <ul class="impact-points">
+        <li>Primeira solução mundial que combina predição por IA com supressão criogênica autônoma</li>
+        <li>Elimina thermal runaway em operação, transporte e armazenamento</li>
+        <li>Redução drástica de incêndios em VEs, Data Centers e aeronaves</li>
+        <li>Cria um novo padrão global de segurança para baterias de lítio</li>
+      </ul>
+    </div>
+
+    <div class="impact-card">
+      <div class="impact-icon">💰</div>
+      <div class="impact-type">Impacto Econômico</div>
+      <div class="impact-title">MERCADO<br>GLOBAL</div>
+      <ul class="impact-points">
+        <li>Mercado de recorrência de refis Vulcan — fluxo de receita escalável</li>
+        <li>Redução comprovável de sinistros para seguradoras</li>
+        <li>Exportação de tecnologia via licenciamento global (PCT)</li>
+        <li>Fortalecimento do ecossistema de inovação do Ceará e Nordeste</li>
+      </ul>
+    </div>
+
+    <div class="impact-card">
+      <div class="impact-icon">🤝</div>
+      <div class="impact-type">Impacto Social</div>
+      <div class="impact-title">VIDAS<br>PROTEGIDAS</div>
+      <ul class="impact-points">
+        <li>Proteção de vidas em incêndios: veículos, aeronaves, edifícios</li>
+        <li>Abertura automática de portas e alarme de emergência (Vulcan Core)</li>
+        <li>Segurança pública em frotas de transporte popular e escolar</li>
+        <li>Geração de empregos qualificados em P&D no Ceará</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section id="proximos">
+  <div class="section-number fade-in">09 — Próximos Passos</div>
+  <h2 class="section-title fade-in">DO HOJE<br>AO PROTÓTIPO.</h2>
+
+  <div class="steps-grid fade-in">
+    <div class="step-card">
+      <div class="step-horizon">Imediato — 30 dias</div>
+      <div class="step-title">FUNDAÇÃO<br>LEGAL</div>
+      <ol class="step-list">
+        <li>Reunião estratégica com FINEP (já agendada)</li>
+        <li>Homologação do Certificado de Adição no INPI</li>
+        <li>Formalização do acordo de cooperação com UFC</li>
+        <li>Abertura do processo de depósito PCT para proteção internacional</li>
+      </ol>
+    </div>
+
+    <div class="step-card">
+      <div class="step-horizon">Curto Prazo — 60 a 90 dias</div>
+      <div class="step-title">ESTRUTURA<br>OPERACIONAL</div>
+      <ol class="step-list">
+        <li>Início das atividades de bancada no CT-UFC</li>
+        <li>Contratação de engenheiros e bolsistas de pesquisa</li>
+        <li>Aquisição dos primeiros equipamentos críticos de laboratório</li>
+        <li>Primeiro relatório técnico de progresso para a FINEP</li>
+      </ol>
+    </div>
+
+    <div class="step-card">
+      <div class="step-horizon">Médio Prazo — 6 a 12 meses</div>
+      <div class="step-title">PROTÓTIPO<br>E MERCADO</div>
+      <ol class="step-list">
+        <li>Conclusão do protótipo funcional validado em bancada</li>
+        <li>Ensaios destrutivos documentados e publicação técnica</li>
+        <li>Certificações voluntárias de mercado</li>
+        <li>Roadmap de licenciamento e parcerias industriais</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">VULCAN ZERO™</div>
+    <div class="footer-tagline">The End of Fire</div>
+  </div>
+  <div class="footer-meta">
+    <div>Kildery Melo Gois — PlanetaNet Telecom</div>
+    <div>Fortaleza, Ceará — Brasil</div>
+    <div>Patente de Invenção Depositada — INPI</div>
+    <div>Proposta FINEP 2026</div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
